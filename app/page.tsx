@@ -14,13 +14,20 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { TRACKS } from "@/lib/tracks";
 import { ArrowUpRight, Mail, ChevronLeft, ChevronRight, Calendar, Users, Zap, Globe, Eye, FileText, Play, Trophy, Github } from "lucide-react";
 
+const MY_VIDEOS = [
+  { id: "JKZWbN6MVQc", title: "Qdrant PiPNN vs HNSW: 2x Faster Indexing on a Real App" },
+  { id: "bbweaeoDd9E", title: "I Gave My AI Coding Agent Qdrant Search: 3x Fewer Tokens" },
+  { id: "v3YE7X3UE9c", title: "Qdrant Hybrid Search on Real Data" },
+  { id: "wHnNvnaaKLc", title: "I Used Graftcode to Optimize Popular Open-Source Repos" },
+  { id: "5lBF4eQN10c", title: "TypeScript to Python Without an API Client | Graftcode" },
+  { id: "4-sPW87AkD0", title: "Open-Source SEO Content Pipeline with Graftcode and MCP" },
+];
+
 const VIDEOS = [
   { id: "SeZGYUo74QI", title: "OpenTelemetry Full Course" },
   { id: "h5qQ0isJqOM", title: "OTel Collector Too Complex? Try SigNoz Agents" },
-  { id: "R5Lui7VK9Ys", title: "OpenTelemetry on Kubernetes" },
   { id: "5YMbyJ7X2ss", title: "OpenTelemetry Docker Setup" },
   { id: "FEDdaOVynbE", title: "OpenTelemetry VM Setup" },
-  { id: "NxW0XhWhN-s", title: "AWS ECS OpenTelemetry Tutorial" },
 ];
 
 const SHORTS = [
@@ -626,9 +633,16 @@ export default function Page() {
         </Section>
 
         {/* 07 VIDEOS */}
-        <Section id="videos" index={7} active={active} title="long-form videos" kicker="signoz · olake · youtube">
+        <Section id="videos" index={7} active={active} title="long-form videos" kicker="my channel · signoz · olake">
+          {/* My channel */}
+          <h3 className="mb-3 font-pixel text-sm tracking-[0.3em] text-indigo">my youtube</h3>
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {MY_VIDEOS.map((v) => (
+              <YouTubeEmbed key={v.id} id={v.id} title={v.title} />
+            ))}
+          </div>
           {/* SigNoz videos */}
-          <h3 className="mb-3 font-pixel text-sm tracking-[0.3em] text-indigo">signoz youtube</h3>
+          <h3 className="mb-3 mt-6 font-pixel text-sm tracking-[0.3em] text-indigo">signoz youtube</h3>
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {VIDEOS.map((v) => (
               <YouTubeEmbed key={v.id} id={v.id} title={v.title} />
@@ -643,6 +657,14 @@ export default function Page() {
             </div>
           </div>
           <div className="mt-6 flex flex-wrap gap-6">
+            <a
+              href="https://www.youtube.com/@akshaygotyou/videos"
+              target="_blank"
+              rel="noreferrer"
+              className="pixel-underline inline-flex items-center gap-2 font-pixel text-base text-bone"
+            >
+              more on my youtube <ArrowUpRight className="h-4 w-4" />
+            </a>
             <a
               href="https://www.youtube.com/@signoz/videos"
               target="_blank"
